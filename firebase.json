@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/@react-native-firebase/app/firebase-schema.json",
+  "type": "object",
+  "properties": {
+    "react-native": {
+      "crashlytics_auto_collection_enabled": false,
+      "perf_auto_collection_enabled": false,
+      "analytics_auto_collection_enabled": false
+    }
+  }
+}

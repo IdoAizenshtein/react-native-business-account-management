@@ -1,0 +1,195 @@
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import React, {PureComponent} from 'react'
+import {withTranslation} from 'react-i18next'
+import {colors, fonts} from '../../../styles/vars'
+import styles from '../CashFlowStyles'
+import {combineStyles as cs, sp} from '../../../utils/func'
+import commonStyles from '../../../styles/styles'
+import {Card} from '../../BankMatchScreen/components/Card'
+import Modal from '../../../components/Modal/AppModal';
+
+class RemoveRowModal extends PureComponent {
+    removeItem = (type) => () => {
+        const {removeItem, item} = this.props
+        removeItem(item, type)
+    }
+    setModalVisible = (...params) => () => {
+        const {setModalVisible} = this.props
+        setModalVisible(params[0], params[1])
+    }
+
+    render() {
+        const {item, isRtl} = this.props
+        const targetName = item.transName
+
+        return (
+            <Modal
+                animationType="slide"
+                transparent
+                visible
+                onRequestClose={() => {
+                    // //console.log('Modal has been closed.')
+                }}>
+
+                <View style={__inlineStyles.s1kuhuvi}>
+                    <View style={__inlineStyles.s8p1t9a}>
+                        <View style={__inlineStyles.s166gv44}>
+                            <View style={cs(
+                                isRtl,
+                                [
+                                    styles.container, {
+                                    flex: 1,
+                                    flexDirection: 'row',
+                                    justifyContent: 'space-between',
+                                    alignItems: 'center',
+                                }],
+                                commonStyles.rowReverse,
+                            )}>
+                                <View>
+                                    <TouchableOpacity onPress={this.setModalVisible(null, false)}>
+                                        <Text style={{
+                                            fontSize: sp(16),
+                                            color: '#ffffff',
+                                            fontFamily: fonts.semiBold,
+                                        }}>ביטול</Text>
+                                    </TouchableOpacity>
+                                </View>
+                                <View style={__inlineStyles.s11t6rey}>
+                                    <Text style={{
+                                        fontSize: sp(20),
+                                        color: '#ffffff',
+                                        fontFamily: fonts.semiBold,
+                                    }}>
+                                        {'מחיקת תנועה צפויה'}
+                                    </Text>
+                                </View>
+                                <View>
+                                    {!Card.showIconRef(item.targetType) && (
+                                        <TouchableOpacity onPress={this.removeItem(false)}>
+                                            <Text style={{
+                                                fontSize: sp(16),
+                                                color: '#ffffff',
+                                                fontFamily: fonts.semiBold,
+                                            }}>מחיקה</Text>
+                                        </TouchableOpacity>
+                                    )}
+                                </View>
+                            </View>
+                        </View>
+
+                        <View style={__inlineStyles.sqfbmsu}/>
+
+                        <View style={__inlineStyles.s1g50lgs}>
+                            {Card.showIconRef(item.targetType) && (
+                                <Text style={{
+                                    textAlign: 'center',
+                                    fontSize: sp(18),
+                                    color: colors.blue7,
+                                    lineHeight: 28,
+                                    fontFamily: fonts.regular,
+                                }}>
+                                    {'האם ברצונך למחוק את התנועה'} {targetName} {'עבור החודש הנוכחי או למחוק את התנועה הקבועה כולה?'}
+                                </Text>)}
+                            {!Card.showIconRef(item.targetType) && (
+                                <Text style={{
+                                    textAlign: 'center',
+                                    fontSize: sp(18),
+                                    color: colors.blue7,
+                                    lineHeight: 28,
+                                    fontFamily: fonts.regular,
+                                }}>
+                                    {'התנועה'} {targetName} {'תימחק מהתזרים ללא אפשרות שיחזור, האם להמשיך?'}
+                                </Text>)}
+                        </View>
+
+                        {Card.showIconRef(item.targetType) && (
+                            <View style={__inlineStyles.s1uq4fj5}>
+                                <TouchableOpacity
+                                    style={[
+                                        {
+                                            height: 45,
+                                            flexDirection: 'row',
+                                            justifyContent: 'flex-end',
+                                            alignItems: 'center',
+                                            backgroundColor: '#0f3860',
+                                            borderRadius: 5,
+                                            marginBottom: 10,
+                                        }]}
+                                    onPress={this.removeItem(false)}>
+                                    <Text
+                                        style={[
+                                            styles.btnMatch,
+                                            {fontFamily: fonts.semiBold}]}>{'תנועה זו בלבד'}</Text>
+                                </TouchableOpacity>
+                                <TouchableOpacity
+                                    style={[
+                                        {
+                                            height: 45,
+                                            flexDirection: 'row',
+                                            justifyContent: 'flex-end',
+                                            alignItems: 'center',
+                                            backgroundColor: '#0f3860',
+                                            borderRadius: 5,
+                                        }]}
+                                    onPress={this.removeItem(true)}>
+                                    <Text
+                                        style={[
+                                            styles.btnMatch,
+                                            {fontFamily: fonts.semiBold}]}>{'התנועה הקבועה כולה'}</Text>
+                                </TouchableOpacity>
+                            </View>
+                        )}
+                    </View>
+                </View>
+            </Modal>
+        )
+    }
+}
+
+const __inlineStyles = StyleSheet.create({
+    s1kuhuvi: {
+        flex: 1,
+        marginTop: 0,
+        paddingTop: 0,
+        position: 'relative',
+        backgroundColor: '#ffffff'
+    },
+    s8p1t9a: {
+        flex: 1,
+        alignItems: 'center',
+    },
+    s166gv44: {
+        height: 68,
+        backgroundColor: '#002059',
+        width: '100%',
+        paddingTop: 0,
+        paddingLeft: 10,
+        paddingRight: 10,
+    },
+    s11t6rey: {alignItems: 'center'},
+    sqfbmsu: {
+        width: '100%',
+        backgroundColor: '#ffffff',
+        marginTop: 38,
+        marginBottom: 0,
+        paddingLeft: 10,
+        paddingRight: 10,
+    },
+    s1g50lgs: {
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+        justifyContent: 'center',
+        alignSelf: 'center',
+        alignContent: 'center',
+        paddingHorizontal: 10,
+    },
+    s1uq4fj5: {
+        flex: 1,
+        flexDirection: 'column',
+        justifyContent: 'flex-end',
+        paddingHorizontal: 10,
+        marginBottom: 20,
+    }
+});
+
+export default withTranslation()(RemoveRowModal);
